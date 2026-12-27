@@ -23,7 +23,7 @@ const FILE_TYPES: Record<string, string[]> = {
 function check(field: FormField, value: FormDataEntryValue | null): string | null {
   if (field.type === "file") {
     const file = value instanceof File && value.size > 0 ? value : null
-    if (!file) return field.required ? `Attach your ${field.label.toLowerCase()}.` : null
+    if (!file) return field.required ? `Attach your ${field.label.toLowerCase().replace(/^cv/, "CV")}.` : null
     if (file.size > MAX_FILE_BYTES) return "The file is over 5 MB. Attach a smaller one."
     const ext = file.name.toLowerCase().match(/\.[a-z0-9]+$/)?.[0] ?? ""
     const allowed = field.accept ?? []
@@ -34,7 +34,11 @@ function check(field: FormField, value: FormDataEntryValue | null): string | nul
   }
 
   const text = typeof value === "string" ? value.trim() : ""
-  if (!text) return field.required ? `Add your ${field.label.toLowerCase().replace(/\?$/, "")}.` : null
+  if (!text) {
+    if (!field.required) return null
+    const what = field.label.toLowerCase().replace(/\?$/, "").replace(/^your /, "")
+    return `Add your ${what}.`
+  }
   const max = field.type === "textarea" ? MAX_LONG_TEXT : MAX_TEXT
   if (text.length > max) return `Keep this under ${max.toLocaleString()} characters.`
 

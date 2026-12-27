@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
 import { sendEnquiry } from "@/app/actions"
 import { forms, type FormField, type FormId, type FormState } from "@/lib/forms"
 import { Button } from "@/components/ui/button"
@@ -106,9 +107,19 @@ function EnquiryForm({
   const baseId = React.useId()
   const statusId = `${baseId}-status`
   const last = definition.sections.length - 1
+  const formRef = React.useRef<HTMLFormElement>(null)
+
+  // After a failed submit, take people to the first field that needs fixing.
+  React.useEffect(() => {
+    if (state.status !== "invalid" || !state.errors) return
+    const first = Object.keys(state.errors)[0]
+    if (!first) return
+    formRef.current?.querySelector<HTMLElement>(`#${CSS.escape(`${baseId}-${first}`)}`)?.focus()
+  }, [state, baseId])
 
   return (
     <form
+      ref={formRef}
       noValidate
       aria-describedby={state.message ? statusId : undefined}
       onSubmit={(e) => {
@@ -160,7 +171,19 @@ function EnquiryForm({
                   {field.hint ? (
                     <FieldDescription id={hintId}>{field.hint}</FieldDescription>
                   ) : null}
-                  {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+                  <AnimatePresence initial={false}>
+                    {error ? (
+                      <motion.div
+                        key={error}
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.18 }}
+                      >
+                        <FieldError id={errorId}>{error}</FieldError>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
                 </Field>
               )
             })}
@@ -170,17 +193,26 @@ function EnquiryForm({
               <Button type="submit" disabled={pending}>
                 {pending ? "Sending…" : definition.submitLabel}
               </Button>
-              <p
-                id={statusId}
-                role="status"
-                className={cn(
-                  "max-w-[60ch]",
-                  state.status === "not-sent" && "bg-paper p-4 font-medium",
-                  state.status === "invalid" && "font-medium"
-                )}
-              >
-                {state.message}
-              </p>
+              {/* The live region stays put; only its contents animate in. */}
+              <div id={statusId} role="status" className="max-w-[60ch]">
+                <AnimatePresence mode="wait" initial={false}>
+                  {state.message ? (
+                    <motion.p
+                      key={state.message}
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+                      className={cn(
+                        "font-medium",
+                        state.status === "not-sent" && "bg-paper p-4"
+                      )}
+                    >
+                      {state.message}
+                    </motion.p>
+                  ) : null}
+                </AnimatePresence>
+              </div>
             </div>
           ) : null}
         </fieldset>

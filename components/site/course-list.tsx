@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
 import { CourseRow } from "@/components/ollyymag"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { courseGroups, courses, type CourseGroup } from "@/lib/courses"
@@ -24,6 +25,7 @@ function CourseList({
   heading?: React.ReactNode
 }) {
   const [filter, setFilter] = React.useState<Filter>(includeAll ? "all" : "people")
+  const tabId = `${React.useId()}-tab`
   const tabs: { value: Filter; label: string }[] = [
     ...(includeAll ? [{ value: "all" as const, label: `All ${courses.length}` }] : []),
     ...courseGroups,
@@ -47,19 +49,44 @@ function CourseList({
           }}
         >
           {tabs.map((t) => (
-            <ToggleGroupItem key={t.value} value={t.value}>
-              {t.label}
+            <ToggleGroupItem
+              key={t.value}
+              value={t.value}
+              className="relative aria-pressed:bg-background data-pressed:bg-background"
+            >
+              {/* The blue fill slides to the chosen tab */}
+              {filter === t.value ? (
+                <motion.span
+                  aria-hidden="true"
+                  layoutId={tabId}
+                  transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                  className="absolute -inset-0.5 rounded-control bg-primary"
+                />
+              ) : null}
+              <span className="relative">{t.label}</span>
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
       </div>
-      <ul className="border-b-2 border-border" aria-live="polite">
-        {shown.map((c) => (
-          <li key={c.slug}>
-            <CourseRow href={`/courses/${c.slug}`} title={c.name} lessons={c.lessons} />
-          </li>
-        ))}
+      <ul className="border-b-2 border-border">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {shown.map((c) => (
+            <motion.li
+              key={c.slug}
+              layout
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, transition: { duration: 0.12 } }}
+              transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              <CourseRow href={`/courses/${c.slug}`} title={c.name} lessons={c.lessons} />
+            </motion.li>
+          ))}
+        </AnimatePresence>
       </ul>
+      <p role="status" className="sr-only">
+        {shown.length} {shown.length === 1 ? "course" : "courses"} shown
+      </p>
     </>
   )
 }

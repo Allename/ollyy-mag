@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
 import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -92,19 +93,33 @@ function JobSearch() {
         </p>
         {shown.length ? (
           <ul className="border-b-2 border-border">
+            <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((job) => (
-              <li key={job.title} className="flex flex-wrap items-baseline gap-x-7 gap-y-1 border-t-2 border-border py-5">
+              <motion.li
+                key={job.title}
+                layout
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+                className="flex flex-wrap items-baseline gap-x-7 gap-y-1 border-t-2 border-border py-5"
+              >
                 <h3 className="flex-[3_1_300px] text-[23px] leading-tight font-semibold tracking-[-0.015em]">{job.title}</h3>
                 <span className="flex-[2_1_180px] text-muted-foreground">{job.employer}</span>
                 <span className="flex-[1_1_100px]">{job.location}</span>
                 <span className="flex-[1_1_110px]">{job.type}</span>
-              </li>
+              </motion.li>
             ))}
+            </AnimatePresence>
           </ul>
         ) : (
-          <p className="border-t-2 border-border pt-5 text-lead">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="border-t-2 border-border pt-5 text-lead"
+          >
             No roles match that search. Try a broader keyword, or set the job type to Any type.
-          </p>
+          </motion.p>
         )}
       </section>
     </>
