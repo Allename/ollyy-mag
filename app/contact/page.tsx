@@ -1,12 +1,15 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { EnquiryForm } from "@/components/site/enquiry-form"
 import { PageIntro } from "@/components/site/ui"
 import { contact, social } from "@/lib/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact us",
-  description: "Call, email or visit Ollyymag Career Institute in Alagomeji, Lagos.",
-}
+  description:
+    "Call 0806 994 6966, email or visit Ollyymag Career Institute at 304 Borno, off Hudges Avenue, Alagomeji, Lagos. We reply within 24 hours.",
+  path: "/contact",
+})
 
 const linkClass = "text-ink underline decoration-2 underline-offset-5 hover:text-step-blue"
 

@@ -1,8 +1,17 @@
+import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { CourseList } from "@/components/site/course-list"
 import { Faq } from "@/components/site/faq"
 import { HomeRoute } from "@/components/site/home-route"
 import { ButtonLink, TextLink, h2 } from "@/components/site/ui"
 import { cn } from "@/lib/utils"
+
+export const metadata: Metadata = pageMetadata({
+  title: "Ollyymag Career Institute",
+  description:
+    "Learn a skill employers ask for, earn a certificate, sharpen your CV and find work. Online courses, CV writing, coaching and jobs in Nigeria.",
+  path: "/",
+})
 
 const ways = [
   {

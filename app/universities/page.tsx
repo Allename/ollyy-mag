@@ -1,12 +1,15 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { EnquiryForm } from "@/components/site/enquiry-form"
 import { ButtonLink, PageIntro, StepList, h2, h2Panel } from "@/components/site/ui"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "University Package",
-  description: "A professional course, career counselling and a professional CV for final-year students, at ₦17,500 per student.",
-}
+  description:
+    "Give final-year students a professional course, a year of career counselling and a CV Revamp for ₦17,500 each. For universities with 4,000+ students.",
+  path: "/universities",
+})
 
 const perks = [
   ["One professional course", "Their choice from the full catalogue of 23."],

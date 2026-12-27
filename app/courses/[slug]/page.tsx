@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { CourseRow } from "@/components/ollyymag"
@@ -20,11 +21,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/courses/[slug]">): Promise<Metadata> {
   const { slug } = await params
   const course = getCourse(slug)
-  if (!course) return {}
-  return {
-    title: course.name,
-    description: courseDetails[slug]?.summary ?? `${course.name}: ${course.lessons} online lessons for ${COURSE_PRICE}.`,
-  }
+  if (!course) return { title: "Course not found", robots: { index: false } }
+  const summary = courseDetails[slug]?.summary
+  return pageMetadata({
+    title: `${course.name} course`,
+    description: summary
+      ? `${summary} ${course.lessons} online lessons, ${COURSE_PRICE}, with a certificate.`
+      : `Learn ${course.name.toLowerCase()} online with Ollyymag: ${course.lessons} lessons, quizzes and a certificate, for ${COURSE_PRICE}.`,
+    path: `/courses/${slug}`,
+    image: { url: `/courses/${slug}/opengraph-image`, alt: `${course.name}, an Ollyymag online course` },
+  })
 }
 
 export default async function CoursePage({ params }: PageProps<"/courses/[slug]">) {

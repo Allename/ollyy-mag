@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { CourseList } from "@/components/site/course-list"
 import { PageIntro } from "@/components/site/ui"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Courses",
-  description: "23 online courses in management, business and personal skills. Every course is ₦50,000.",
-}
+  description:
+    "23 online courses in leadership, business and personal skills, ₦50,000 each. Study at your own pace, take quizzes and earn a certificate.",
+  path: "/courses",
+})
 
 const promises = [
   { title: "Study when you can", text: "Lessons are online, so you can fit them around lectures or work." },

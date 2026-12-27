@@ -1,12 +1,15 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { EnquiryForm } from "@/components/site/enquiry-form"
 import { ButtonLink, PageIntro, h2, h2Panel } from "@/components/site/ui"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Advertise",
-  description: "Advertise your product or event to students, graduates and job seekers. New partners start free.",
-}
+  description:
+    "Put your product or event in front of students, graduates and job seekers. New partners start free; monthly plans from ₦15,000.",
+  path: "/advertise",
+})
 
 /** Top to bottom: the plan you climb to, down to where you start. */
 const plans = [

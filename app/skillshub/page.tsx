@@ -1,13 +1,16 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { EnquiryForm } from "@/components/site/enquiry-form"
 import { ButtonLink, PageIntro, h2 } from "@/components/site/ui"
 import { forms } from "@/lib/forms"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "SkillsHub",
-  description: "Hands-on vocational classes from Ollyymag, coming soon.",
-}
+  description:
+    "Hands-on classes in fashion design, ICT, photography, catering, makeup artistry and more are coming to SkillsHub. Get told when enrolment opens.",
+  path: "/skillshub",
+})
 
 const classes = forms.skillshub.sections[0].fields.find((f) => f.name === "class")?.options ?? []
 

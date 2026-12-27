@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { JobSearch } from "@/components/site/job-search"
 import { ButtonLink, PageIntro, TextLink, h2Panel } from "@/components/site/ui"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Jobs",
-  description: "Search openings from employers who want people ready to start.",
-}
+  description:
+    "Search openings from employers in Lagos, Abuja, Ibadan and remote, for people ready to start. Full time, part time, internships and freelance.",
+  path: "/jobs",
+})
 
 export default function JobsPage() {
   return (

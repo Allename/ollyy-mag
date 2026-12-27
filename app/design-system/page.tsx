@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { HomeRoute } from "@/components/site/home-route"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -30,7 +31,13 @@ import {
   RisingBlocks,
 } from "@/components/ollyymag"
 
-export const metadata: Metadata = { title: "Ollyymag design system" }
+// Internal reference page: kept out of search results.
+export const metadata: Metadata = pageMetadata({
+  title: "Design system",
+  description: "The Ollyymag design system: colours, type, components and the staircase.",
+  path: "/design-system",
+  noIndex: true,
+})
 
 const roles = [
   { label: "Choose your role", value: null },
@@ -41,7 +48,7 @@ const roles = [
 
 export default function DesignSystemPage() {
   return (
-    <main className="mx-auto flex w-full max-w-page flex-col gap-section-sm px-page-edge-sm py-section-sm menu:gap-section menu:px-page-edge menu:py-section">
+    <div className="mx-auto flex w-full max-w-page flex-col gap-section-sm px-page-edge-sm py-section-sm menu:gap-section menu:px-page-edge menu:py-section">
       <section className="flex flex-col gap-3">
         <h1 className="text-display-sm menu:text-display">
           Climb from final year to first salary.
@@ -148,6 +155,6 @@ export default function DesignSystemPage() {
       <Quote cite="[STUDENT NAME], [COURSE]">
         [Student quote goes here once one is approved.]
       </Quote>
-    </main>
+    </div>
   )
 }

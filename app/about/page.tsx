@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { ButtonLink, PageIntro, TextLink, h2 } from "@/components/site/ui"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About us",
-  description: "Ollyymag Career Institute trains people for work, then helps them find it.",
-}
+  description:
+    "Ollyymag Career Institute trains young people across Africa for work, then helps them find it. More than 300 trainees certified with partners.",
+  path: "/about",
+})
 
 const work = [
   { title: "Be certified", text: "Practical online courses that help you move up.", action: "Browse courses", href: "/courses", tone: "bg-tint-1 text-ink menu:min-h-[min(260px,max(220px,27vw))]", link: "" },

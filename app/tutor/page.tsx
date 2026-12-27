@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { EnquiryForm } from "@/components/site/enquiry-form"
 import { ButtonLink, PageIntro, StepList, h2 } from "@/components/site/ui"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Become a tutor",
-  description: "Join Ollyymag as a tutor or career consultant.",
-}
+  description:
+    "Teach what you know. Apply to join Ollyymag as a tutor or career consultant and help students learn a skill or find their next step.",
+  path: "/tutor",
+})
 
 export default function TutorPage() {
   return (

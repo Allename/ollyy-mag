@@ -1,12 +1,15 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
 import { EnquiryForm } from "@/components/site/enquiry-form"
 import { ButtonLink, PageIntro } from "@/components/site/ui"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "CV and coaching",
-  description: "Your own specialist CV writer, a first version in two days, and a free 30-minute coaching session.",
-}
+  description:
+    "Your own specialist CV writer, a first version in two days and changes for 12 months, from ₦10,000. Plus a free 30-minute session with a coach.",
+  path: "/cv",
+})
 
 const packages = [
   {
