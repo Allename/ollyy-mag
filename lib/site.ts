@@ -2,9 +2,9 @@ export const siteName = "Ollyymag Career Institute"
 
 /**
  * The public address of the site, used for canonical links, the sitemap and
- * social previews. Set NEXT_PUBLIC_SITE_URL in production (no trailing slash).
+ * social previews. NEXT_PUBLIC_SITE_URL overrides it, e.g. for a custom domain.
  */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "")
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://ollyy-mag.vercel.app").replace(/\/$/, "")
 
 export const mainNav = [
   { href: "/courses", label: "Courses" },
