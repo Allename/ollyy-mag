@@ -256,3 +256,28 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Page layout ───────────────────────────────────────────────────────── */
+
+/* Page column: 1248px of content plus 64px margins (20px on a phone) */
+@utility wrap {
+  margin-inline: auto;
+  max-width: 1376px;
+  padding-inline: clamp(20px, 4.4vw, 64px);
+}
+
+/* The gap above a section: 72px on a phone, 136px on a desktop */
+@utility section-gap {
+  padding-top: clamp(72px, 9vw, 136px);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}

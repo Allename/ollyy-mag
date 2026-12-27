@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Lexend, Ubuntu } from "next/font/google";
 import "./globals.css";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
+import { MotionProvider } from "@/components/site/motion-provider";
 
 // Lexend for everything: it carries ₦ and the dotted letters used in Yorùbá and Igbo.
 const lexend = Lexend({
@@ -21,8 +24,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ollyymag Career Institute",
-  description: "Ollyymag trains people for work and helps them find it.",
+  title: {
+    default: "Ollyymag Career Institute",
+    template: "%s | Ollyymag",
+  },
+  description:
+    "Learn a skill employers ask for, earn a certificate, sharpen your CV and find work. Ollyymag trains people for work and helps them find it.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -31,7 +38,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${lexend.variable} ${ubuntu.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col overflow-x-hidden" suppressHydrationWarning>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-paper focus:p-3"
+        >
+          Skip to content
+        </a>
+        <MotionProvider>
+          <SiteHeader />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </MotionProvider>
+      </body>
     </html>
   );
 }

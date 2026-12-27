@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { HomeRoute } from "@/components/site/home-route"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -27,7 +28,6 @@ import {
   Quote,
   RisingBlock,
   RisingBlocks,
-  Staircase,
 } from "@/components/ollyymag"
 
 export const metadata: Metadata = { title: "Ollyymag design system" }
@@ -64,15 +64,7 @@ export default function DesignSystemPage() {
 
       <section className="flex flex-col gap-6">
         <h2 className="text-section-sm menu:text-section">Staircase</h2>
-        <Staircase
-          steps={[
-            { title: "Pick a course", note: "23 courses, ₦50,000 each" },
-            { title: "Earn your certificate", note: "Lessons, then quizzes" },
-            { title: "Fix your CV", note: "Back in two days" },
-            { title: "Talk to a coach", note: "Free, 30 minutes" },
-            { title: "Get hired", note: "Jobs board" },
-          ]}
-        />
+        <HomeRoute />
       </section>
 
       <section className="flex flex-col gap-6">
