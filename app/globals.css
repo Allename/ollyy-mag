@@ -1,26 +1,258 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Ollyymag design system — "Staircase" direction.
+ * Source: the Ollyymag design system artifact (project/tokens.json, README.md).
+ *
+ * Layers:
+ *   1. Brand tokens   (:root --step-blue, --flag-amber …)   exact values from tokens.json
+ *   2. Semantic tokens (:root --primary, --border …)        what shadcn components read
+ *   3. Tailwind theme  (@theme inline)                       exposes both as utilities
+ *
+ * The system has one theme (light). There is no .dark block on purpose:
+ * add one only when a dark palette has been designed and checked for contrast.
+ */
+
+@custom-variant dark (&:is(.dark *));
+/* On a step-blue panel (class "on-blue"), field focus turns flag-amber: blue on blue would not show */
+@custom-variant on-blue (&:where(.on-blue *));
+
+/* ── 1 + 2. Tokens ─────────────────────────────────────────────────────── */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --step-blue: #0460e9; /* Steps, primary buttons, links. White on it: 5.6:1 */
+  --flag-amber: #f2b01e; /* "Here". One amber thing per view. Ink text only, never white */
+  --deep-navy: #243694; /* Hover for step-blue; tallest block in a rising set */
+  --ink: #020626; /* Headings, body text, footer ground */
+  --ink-soft: #4a5272; /* Supporting text on paper, tint-1, tint-2 */
+  --tint-1: #eaf1ff; /* Lowest rising block, forms, bar tracks */
+  --tint-2: #cfe0ff; /* Middle rising block, 2px dividers */
+  --paper: #ffffff; /* Page ground; text on step-blue, deep-navy, ink */
+  --field-line: #7f8bb3; /* 2px border on form fields */
+  --footer-text: #c9d5f5; /* Text on ink in the footer */
+
+  /* Semantic (shadcn contract) */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--step-blue);
+  --primary-foreground: var(--paper);
+  --primary-hover: var(--deep-navy);
+  --secondary: var(--tint-1);
+  --secondary-foreground: var(--ink);
+  --muted: var(--tint-1);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--tint-1);
+  --accent-foreground: var(--ink);
+  --highlight: var(--flag-amber);
+  --highlight-foreground: var(--ink);
+  /* The brand has no red. Invalid/destructive states use ink with a heavier border. */
+  --destructive: var(--ink);
+  --border: var(--tint-2);
+  --input: var(--field-line);
+  --ring: var(--flag-amber);
+  --ring-field: var(--step-blue);
+
+  --chart-1: var(--step-blue);
+  --chart-2: var(--deep-navy);
+  --chart-3: var(--flag-amber);
+  --chart-4: var(--tint-2);
+  --chart-5: var(--ink-soft);
+
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--step-blue);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--tint-1);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--tint-2);
+  --sidebar-ring: var(--flag-amber);
+
+  /* radius-control. Steps/blocks/bars use rounded-step (0). */
+  --radius: 4px;
 }
+
+/* ── 3. Tailwind theme ─────────────────────────────────────────────────── */
 
 @theme inline {
+  /* Fonts (variables set by next/font in app/layout.tsx) */
+  --font-sans: var(--font-lexend), Verdana, sans-serif;
+  --font-heading: var(--font-lexend), Verdana, sans-serif;
+  --font-wordmark: var(--font-ubuntu), sans-serif; /* Wordmark only */
+  --font-mono: var(--font-geist-mono);
+
+  /* Brand colors: bg-step-blue, text-ink, border-tint-2 … */
+  --color-step-blue: var(--step-blue);
+  --color-flag-amber: var(--flag-amber);
+  --color-deep-navy: var(--deep-navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-tint-1: var(--tint-1);
+  --color-tint-2: var(--tint-2);
+  --color-paper: var(--paper);
+  --color-field-line: var(--field-line);
+  --color-footer-text: var(--footer-text);
+
+  /* Semantic colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-field: var(--ring-field);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Radius: shadcn scale derived from --radius (4px), plus square steps */
+  --radius-step: 0px;
+  --radius-control: var(--radius);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Spacing: gap-step-gap, h-tread, px-page-edge, py-section … */
+  --spacing-step-gap: 6px; /* The thin line in the logo; between touching blocks */
+  --spacing-tread: 88px; /* Height of one step (64px on a phone: h-tread-sm) */
+  --spacing-tread-sm: 64px;
+  --spacing-block: 32px; /* Padding inside a block */
+  --spacing-page-edge: 64px; /* Side margin (20px on a phone: px-page-edge-sm) */
+  --spacing-page-edge-sm: 20px;
+  --spacing-section: 136px; /* Between sections, desktop */
+  --spacing-section-sm: 72px; /* Between sections, phone */
+
+  /* Layout */
+  --container-page: 1248px; /* max-w-page */
+  --breakpoint-menu: 760px; /* Below this the menu is one button */
+
+  /* Type scale: text-display, text-section, text-lead … (Lexend) */
+  --text-display: 80px;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 700;
+  --text-page-title: 76px;
+  --text-page-title--line-height: 1.02;
+  --text-page-title--letter-spacing: -0.045em;
+  --text-page-title--font-weight: 700;
+  --text-section: 54px;
+  --text-section--line-height: 1.08;
+  --text-section--letter-spacing: -0.03em;
+  --text-section--font-weight: 700;
+  --text-step: 30px;
+  --text-step--line-height: 1.2;
+  --text-step--letter-spacing: -0.02em;
+  --text-step--font-weight: 600;
+  --text-item: 24px;
+  --text-item--line-height: 1.2;
+  --text-item--letter-spacing: -0.015em;
+  --text-item--font-weight: 600;
+  --text-lead: 19px;
+  --text-lead--line-height: 1.55;
+  --text-body: 17px; /* Default. Never below 15px */
+  --text-body--line-height: 1.55;
+  --text-action: 17px;
+  --text-action--line-height: 1.55;
+  --text-action--font-weight: 500;
+  /* Phone sizes for headings */
+  --text-display-sm: 44px;
+  --text-display-sm--line-height: 1;
+  --text-display-sm--letter-spacing: -0.045em;
+  --text-display-sm--font-weight: 700;
+  --text-page-title-sm: 40px;
+  --text-page-title-sm--line-height: 1.02;
+  --text-page-title-sm--letter-spacing: -0.045em;
+  --text-page-title-sm--font-weight: 700;
+  --text-section-sm: 32px;
+  --text-section-sm--line-height: 1.08;
+  --text-section-sm--letter-spacing: -0.03em;
+  --text-section-sm--font-weight: 700;
+  --text-step-sm: 17px;
+  --text-step-sm--line-height: 1.2;
+  --text-step-sm--letter-spacing: -0.02em;
+  --text-step-sm--font-weight: 600;
+
+  /* Motion: the one movement — the student climbs, in half a second */
+  --ease-climb: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-climb: climb 0.5s var(--ease-climb) both;
+
+  @keyframes climb {
+    from {
+      transform: translateY(var(--climb-from, 100%));
+    }
+    to {
+      transform: translateY(0);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Base ──────────────────────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-body text-foreground antialiased;
+  }
+  /* Buttons, links and tabs: 3px amber outline when reached by keyboard */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  /* Fields show focus by turning their border step-blue, with no outline */
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+    border-color: var(--ring-field);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
